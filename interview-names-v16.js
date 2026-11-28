@@ -108,7 +108,7 @@
   script.src = '/netnography-v21.js';
   script.onload = () => {
     const redesign = document.createElement('script');
-    redesign.src = '/netnography-redesign-v24.js';
+    redesign.src = '/netnography-redesign-v24.js?v=36';
     redesign.onload = () => {
       const intelligence = document.createElement('script');
       intelligence.src = '/netnography-intelligence-v26.js';
