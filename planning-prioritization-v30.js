@@ -146,4 +146,81 @@
     @media(max-width:780px){.hero{padding:24px 20px 64px!important;min-height:0}.hero h1{margin-top:27px!important}.hero:after{display:none}.hero-facts{display:grid;grid-template-columns:1fr 1fr;gap:13px 0}.hero-facts div{padding-left:14px;min-width:0}.hero-facts div:nth-child(odd){padding-left:0;border:0}.shell{padding:0 12px!important}.nav{top:0}.panel{padding:22px!important}.nav button{font-size:12px!important}.portfolio-map{grid-template-columns:1fr}}
   `;
   document.head.appendChild(dashboardTheme);
+
+  const contrast = document.createElement('style');
+  contrast.textContent = `
+    #netnography .net-hero{background:#102b3b!important;color:#fff!important}
+    #netnography .net-hero h1{color:#fff!important;text-shadow:none!important}
+    #netnography .net-hero p{color:#d8e8e9!important}
+    #netnography .net-hero p b{color:#fff!important}
+    #netnography .net-hero .eyebrow{color:#92dfd3!important}
+    #netnography .net-hero .net-rule{background:#fff!important;color:#24434b!important}
+    #netnography .net-hero .net-rule b{color:#007f78!important}
+    #netnography .net-hero .net-rule span{color:#385b64!important}
+  `;
+  document.head.appendChild(contrast);
+
+  const swot = {
+    Clomid: {
+      role:'Capilaridade e entrada no portfólio',
+      strength:['Crescimento de +70% no recorte interno, acima do mercado citado (+32%).','Presença de canal e share de prescrição de 54% no material interno.','Marca capaz de ampliar a conversa sobre fertilidade fora da alta complexidade.'],
+      weakness:['Diferença entre share de prescrição (54%) e de unidades (46%) exige entender conversão e disponibilidade.','Dependência de preço, varejo e execução de distribuidores pode diluir valor.','Menor conexão espontânea com a arquitetura de ciclo das demais marcas.'],
+      opportunity:['Mapear lacunas regionais de distribuição, sell-out e ruptura.','Apoiar o prescritor elegível com conteúdo aprovado e encaminhamento adequado.','Usar a capilaridade para criar ponte de educação e identificação precoce da jornada.'],
+      threat:['Indux e alternativas locais competem por preço, canal e presença.','Erosão de preço líquido pode gerar crescimento sem ganho de margem.','Ruptura ou comunicação fora do contexto clínico pode comprometer confiança.'],
+      decision:'Priorizar cobertura qualificada e disponibilidade; acompanhar prescrição, unidades, sell-out, preço líquido e margem.'
+    },
+    Elonva: {
+      role:'Diferenciação e experiência na fase inicial',
+      strength:['Proposta de simplificação da fase inicial do ciclo para perfis elegíveis.','Papel distinto dentro de um portfólio que pode combinar Elonva e Puregon.','Sinal interno de aproximadamente 19% de share de FSH citado no overview.'],
+      weakness:['A conveniência ainda precisa ser traduzida em confiança de protocolo e adoção por conta.','Potencial concentrado em contas e perfis específicos; não é argumento universal.','Risco de a narrativa isolada criar percepção de canibalização com Puregon.'],
+      opportunity:['Discussões de caso e educação da equipe em contas com barreira clínica.','Materiais de jornada que deem clareza ao médico, enfermagem e paciente.','Segmentar contas por protocolo, abertura à mudança e experiência desejada.'],
+      threat:['Gonal-f, Rekovelle, Fostimon e opções com LH/hMG pressionam a escolha.','Crenças clínicas consolidadas resistem a argumentos de conveniência isolados.','Superpromessa de benefício pode gerar risco de compliance e perda de credibilidade.'],
+      decision:'Testar adoção em contas elegíveis com próxima ação registrada; medir penetração, recompra e uso por ciclo.'
+    },
+    Puregon: {
+      role:'Continuidade, ajuste e profundidade do ciclo',
+      strength:['FSH diário e ajustável com papel complementar à arquitetura Elonva + Puregon.','Sinal de +26% em Full Fidelize no recorte interno.','Organon FSH cresce +19% enquanto a categoria citada recua 7%.'],
+      weakness:['Percepção de commodity e pressão de preço em parte das contas.','Dependência de forecast, cadeia fria, validade e abastecimento consistentes.','Lacunas de materiais e evidência atualizada foram apontadas nas entrevistas.'],
+      opportunity:['Transformar complementaridade com Elonva em narrativa de ciclo aprovada.','Treinar equipe e demonstrar rotina e economia do ciclo por conta.','Usar dados de mix e Full Fidelize para orientar expansão sustentável.'],
+      threat:['Gonal-f, Rekovelle, Fostimon e hMG/LH concorrem em ciência e preço.','Desconto como único motor de escolha ameaça margem e fidelização.','Ruptura ou validade curta podem desfazer demanda construída no campo.'],
+      decision:'Gerir mix, unidades por ciclo, margem e ruptura nas contas prioritárias; validar o papel clínico em discussão científica.'
+    },
+    Orgalutran: {
+      role:'Defesa de valor no protocolo antagonista',
+      strength:['Share de 72% reportado no recorte interno da categoria.','Queda da marca (−13%) menor que a da categoria (−16%) no mesmo material.','Experiência operacional e seringa pronta são argumentos de rotina relatados.'],
+      weakness:['Exposição a uma categoria em retração; crescimento absoluto não pode ser presumido.','Uso condicionado ao protocolo e ao momento exato do ciclo.','Necessidade de monitorar desconto, estoque e adesão por clínica.'],
+      opportunity:['Mapear clínicas que mantêm protocolo antagonista e defender contas de maior valor.','Treinar aplicação, calendário e disponibilidade com a equipe clínica.','Criar alerta precoce de queda de share, ruptura e mudança de protocolo.'],
+      threat:['Cetrotide e Fertessa disputam a escolha em contas relevantes.','Adoção de PPOS/progesterona oral pode reduzir a necessidade da categoria.','Resposta exclusivamente por preço pode acelerar erosão de valor.'],
+      decision:'Defender participação e preço onde o antagonista permanece; acompanhar protocolos, unidades por ciclo e disponibilidade.'
+    }
+  };
+  const productsPage = document.querySelector('#products');
+  if (productsPage && !productsPage.querySelector('.swot-section')) {
+    const swotPanel = document.createElement('section');
+    swotPanel.className='panel swot-section';
+    swotPanel.innerHTML=`<div class="eyebrow">Síntese estratégica por marca</div><h2>SWOT do portfólio de fertilidade.</h2><p class="intro">Uma leitura para orientar prioridades de 2027. Forças e fraquezas refletem o overview interno e as entrevistas; oportunidades e ameaças são hipóteses estratégicas a validar por conta, protocolo e mercado.</p><div class="swot-tabs" role="tablist" aria-label="Escolha uma marca"></div><div class="swot-content" role="tabpanel"></div><p class="swot-source">Base: overview interno de novembro de 2026, entrevistas e benchmark já apresentados neste dashboard. Percentuais pertencem aos recortes citados; não representam uma base única de mercado.</p>`;
+    productsPage.appendChild(swotPanel);
+    const tabs=swotPanel.querySelector('.swot-tabs'), content=swotPanel.querySelector('.swot-content');
+    const items=[['strength','Forças','Ambiente interno · sustentar'],['weakness','Fraquezas','Ambiente interno · resolver'],['opportunity','Oportunidades','Ambiente externo · capturar'],['threat','Ameaças','Ambiente externo · monitorar']];
+    const render=name=>{
+      const item=swot[name];
+      content.innerHTML=`<div class="swot-role"><span>${name}</span><strong>${item.role}</strong></div><div class="swot-grid">${items.map(([key,title,label])=>`<article class="swot-card ${key}"><div class="swot-card-head"><small>${label}</small><h3>${title}</h3></div><ul>${item[key].map(point=>`<li>${point}</li>`).join('')}</ul></article>`).join('')}</div><div class="swot-decision"><small>Decisão sugerida para 2027</small><p>${item.decision}</p></div>`;
+      tabs.querySelectorAll('button').forEach(button=>{const active=button.dataset.swot===name;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
+    };
+    Object.keys(swot).forEach(name=>{const button=document.createElement('button');button.type='button';button.dataset.swot=name;button.role='tab';button.textContent=name;button.addEventListener('click',()=>render(name));tabs.appendChild(button);});
+    render('Clomid');
+  }
+  const swotStyle=document.createElement('style');
+  swotStyle.textContent=`
+    .swot-section{margin-top:28px!important}.swot-section>.intro{max-width:1000px}.swot-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:26px 0 16px;padding:5px;background:#eef4f2;border-radius:10px;width:max-content;max-width:100%}
+    .swot-tabs button{border:0;background:transparent;color:#4c6870;padding:10px 20px;border-radius:7px;font:800 14px "Segoe UI",Arial,sans-serif;cursor:pointer}.swot-tabs button.active{background:#fff;color:#087f78;box-shadow:0 2px 8px rgba(20,60,60,.09)}.swot-tabs button:focus-visible{outline:2px solid #087f78}
+    .swot-role{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #dce8e4;padding:4px 0 15px;margin-bottom:15px}.swot-role span{font-size:25px;color:#173943;font-weight:800}.swot-role strong{font-size:14px;color:#678087;font-weight:600}
+    .swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.swot-card{border:1px solid #dce7e4;border-radius:11px;background:#fff;overflow:hidden}
+    .swot-card-head{padding:16px 20px;background:#e9f5f1;border-bottom:1px solid #dce7e4}.swot-card.weakness .swot-card-head{background:#f1f4f9}.swot-card.opportunity .swot-card-head{background:#eef5fa}.swot-card.threat .swot-card-head{background:#fbf2ed}
+    .swot-card-head small{display:block;color:#5e777e;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800}.swot-card-head h3{margin:4px 0 0!important;font-size:21px!important;color:#173943!important}.swot-card ul{list-style:none;margin:0;padding:6px 20px 15px}
+    .swot-card li{position:relative;padding:10px 0 10px 19px;border-bottom:1px solid #edf2f0;color:#3d5961;font-size:14px;line-height:1.48}.swot-card li:last-child{border-bottom:0}.swot-card li:before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;background:#0c9989}.swot-card.weakness li:before{background:#6d84aa}.swot-card.opportunity li:before{background:#408fbc}.swot-card.threat li:before{background:#d17c65}
+    .swot-decision{margin-top:14px;padding:20px 23px;border-radius:10px;background:#173f4d;color:#fff}.swot-decision small{color:#a9e5dc;text-transform:uppercase;font-size:11px;letter-spacing:.1em;font-weight:800}.swot-decision p{margin:5px 0 0;font-size:16px;line-height:1.45}.swot-source{font-size:12px;color:#687e82;margin:17px 0 0}
+    @media(max-width:720px){.swot-grid{grid-template-columns:1fr}.swot-role{display:block}.swot-role strong{display:block;margin-top:3px}.swot-tabs{width:100%;overflow:auto;flex-wrap:nowrap}.swot-tabs button{white-space:nowrap}}
+  `;
+  document.head.appendChild(swotStyle);
 })();
