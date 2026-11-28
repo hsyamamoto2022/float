@@ -224,6 +224,7 @@
   `;
   document.head.appendChild(swotStyle);
   const expansion=document.createElement('script');
-  expansion.src='/planning-expansion-v37.js';
+  expansion.src='/planning-expansion-v37.js?v=38';
+  expansion.onload=()=>{const story=document.createElement('script');story.src='/planning-story-v38.js';document.body.appendChild(story);};
   document.body.appendChild(expansion);
 })();
