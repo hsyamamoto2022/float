@@ -79,6 +79,6 @@
 
 (() => {
   const script = document.createElement('script');
-  script.src = '/planning-prioritization-v30.js';
+  script.src = '/planning-prioritization-v30.js?v=36';
   document.body.appendChild(script);
 })();
