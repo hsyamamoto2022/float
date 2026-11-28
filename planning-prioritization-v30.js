@@ -76,4 +76,46 @@
     @media(max-width:780px){#planning .priority-matrix{grid-template-columns:1fr}#planning .quadrant{min-height:0;padding:22px}#planning .kpi-header{display:block}#planning .kpi-header p{margin-top:14px}}
   `;
   document.head.appendChild(premium);
+
+  const dashboardTheme = document.createElement('style');
+  dashboardTheme.textContent = `
+    :root{--navy:#203e65;--teal:#4979d1;--aqua:#5a8cf0;--mint:#e7f4f0;--bg:#f3f6fc;--ink:#203449;--muted:#65788e;--line:#dfe7f2}
+    body{background:#f3f6fc;color:#203449;font-family:"Segoe UI",Arial,sans-serif;font-size:16px}
+    .hero{background:linear-gradient(110deg,#7195e8 0%,#6688dc 55%,#5577cb 100%)!important;padding:26px max(5%,calc((100vw - 1420px)/2)) 70px!important;box-shadow:inset 0 -1px rgba(255,255,255,.2)}
+    .hero .top{color:#edf4ff!important;font-size:12px!important;letter-spacing:.1em}
+    .hero h1{font-size:clamp(28px,3.1vw,43px)!important;line-height:1.12!important;max-width:1120px!important;margin:32px 0 12px!important;letter-spacing:-.032em!important;color:#fff!important}
+    .hero p{max-width:1120px!important;color:#eaf1ff!important;font-size:16px!important;line-height:1.5!important}
+    .shell{max-width:1500px!important;padding:0 clamp(14px,2.2vw,30px)!important;margin-top:-33px!important}
+    .nav{position:sticky;top:8px;z-index:20;gap:3px;border:1px solid #dce5f2!important;border-radius:12px!important;box-shadow:0 10px 26px rgba(28,57,99,.12)!important;padding:7px!important;background:#fff!important}
+    .nav button{font-family:inherit;font-size:14px!important;border-radius:8px!important;padding:12px 14px!important;color:#53677d!important}
+    .nav button:hover{background:#edf3ff!important;color:#294d85!important}
+    .nav button.active{background:#5d83dc!important;color:#fff!important;box-shadow:0 3px 8px rgba(56,100,183,.2)}
+    .panel{background:#fff!important;border:1px solid #e0e8f2!important;border-radius:12px!important;box-shadow:0 5px 18px rgba(31,59,98,.045);padding:clamp(22px,2.2vw,32px)!important;margin-top:16px!important}
+    .panel h2{color:#203449;font-size:clamp(24px,2.2vw,33px);letter-spacing:-.025em}
+    .panel h3{color:#24435f}
+    .eyebrow{color:#4774c4!important;font-size:12px!important;letter-spacing:.11em}
+    .intro{color:#4f6579;font-size:16px!important;line-height:1.58}
+    .box,.planning-products article,.pipe{border:1px solid #e1e9f3!important;border-radius:10px!important;background:#f8faff!important;box-shadow:none!important}
+    .box p,.planning-products p{color:#546b7d}
+    .stat{background:#edf3ff!important;border:1px solid #dce7f8!important;border-radius:10px!important;color:#24435f!important}
+    .stat b{color:#5d83dc!important;font-size:32px!important;letter-spacing:-.04em}
+    .stat span{color:#536b83!important;font-size:13px!important}
+    .bartrack{background:#e8eef8!important;border-radius:4px!important;height:16px!important}
+    .barfill{background:#7597e9!important;border-radius:4px!important}
+    .barfill.blue{background:#9eb8f0!important}.barfill.gold{background:#e0bd67!important}.barfill.coral{background:#e58b81!important}
+    .barvalue{color:#325ba0!important}
+    .matrix th,.planning-table th,.heat .head{background:#5477bd!important}
+    .matrix td:first-child{color:#3c69b8!important;background:#f4f7fd!important}
+    .heat .v1{background:#eef4fc!important}.heat .v2{background:#c8dcf6!important}.heat .v3{background:#6c92da!important;color:#fff}
+    .voice-head{background:linear-gradient(110deg,#486ba9,#668bdd)!important}
+    .chips button.active,.prod-nav button.active,.interview-tabs button.active{background:#5d83dc!important;border-color:#5d83dc!important;color:#fff!important}
+    .key{background:#edf4fd!important;border-left-color:#7698e7!important}
+    .priority-2027{border-color:#dce5f2!important}
+    #planning .planning-hero{background:linear-gradient(115deg,#345c9c,#6587d6)!important;border-color:#577cc4!important}
+    #planning .planning-hero .eyebrow{color:#dce9ff!important}
+    #planning .planning-hero .strategy-grid article{border-color:rgba(255,255,255,.42)!important}
+    #planning .kpi-kor-2027{background:linear-gradient(125deg,#244b84,#3e67aa)!important}
+    @media(max-width:780px){.hero{padding:20px 18px 62px!important}.hero h1{margin-top:22px!important}.nav{top:0}.panel{padding:20px!important}.shell{padding:0 12px!important}}
+  `;
+  document.head.appendChild(dashboardTheme);
 })();
