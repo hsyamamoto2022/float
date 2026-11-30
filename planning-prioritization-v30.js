@@ -223,8 +223,7 @@
     @media(max-width:720px){.swot-grid{grid-template-columns:1fr}.swot-role{display:block}.swot-role strong{display:block;margin-top:3px}.swot-tabs{width:100%;overflow:auto;flex-wrap:nowrap}.swot-tabs button{white-space:nowrap}}
   `;
   document.head.appendChild(swotStyle);
-  const expansion=document.createElement('script');
-  expansion.src='/planning-expansion-v37.js?v=38';
-  expansion.onload=()=>{const story=document.createElement('script');story.src='/planning-story-v38.js';document.body.appendChild(story);};
-  document.body.appendChild(expansion);
+  const story=document.createElement('script');
+  story.src='/planning-story-v39.js';
+  document.body.appendChild(story);
 })();
