@@ -2,13 +2,13 @@
   const home = document.getElementById('home');
   const areas = document.getElementById('areas');
   const clientView = document.getElementById('interviewClientView');
-  if (!home || !areas || !clientView) return;
+  if (!areas || !clientView) return;
 
   const heroTitle = document.querySelector('.hero h1');
   const heroIntro = document.querySelector('.hero p');
   if (heroTitle) heroTitle.textContent = 'Treze entrevistas que precisam orientar o plano de 2027.';
   if (heroIntro) heroIntro.textContent = 'Leitura individual de cinco áreas, uma diretoria, cinco consultores de campo e duas lideranças cliente-clínica, conectada ao overview por marca.';
-  const navPanel = home.querySelector('.panel');
+  const navPanel = home?.querySelector('.panel');
   if (navPanel) {
     const h2 = navPanel.querySelector('h2');
     const intro = navPanel.querySelector('.intro');
