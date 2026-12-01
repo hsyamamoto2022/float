@@ -40,4 +40,5 @@
   `;document.head.appendChild(style);
   overview();planning();interviews();csd();journey();benchmark();
   let attempts=0;const ready=()=>{if($('#netnography .net-subpage[data-netpage="clinics"]')){netnography();return true;}return false;};if(!ready()){const timer=setInterval(()=>{if(ready()||++attempts>80)clearInterval(timer);},250);}
+  const more=document.createElement('script');more.src='/interview-clients-v41.js';document.body.appendChild(more);
 })();
